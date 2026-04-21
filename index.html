@@ -637,7 +637,13 @@ function computeStats() {
   var rows = SC250_HISTORY;
   if (!rows.length) return null;
   var last = rows[rows.length-1];
-  var curDate=last[0], curIndex=last[1], curPE=last[2], curPB=last[3], curDY=last[4];
+  // Use latest row for PE/PB/DY; fall back to last row with valid price for index value
+  var lastWithPrice = last;
+  for (var i = rows.length-1; i >= 0; i--) {
+    if (rows[i][1] != null && rows[i][1] > 0) { lastWithPrice = rows[i]; break; }
+  }
+  var curDate=lastWithPrice[0], curIndex=lastWithPrice[1];
+  var curPE=last[2], curPB=last[3], curDY=last[4];
   var curEPS = curPE>0 ? curIndex/curPE : null;
 
   function getPEs(years) {
